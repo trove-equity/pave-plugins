@@ -25,6 +25,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # With no plugins yet, the pattern must expand to nothing rather than itself.
+          shopt -s nullglob
           for manifest in plugins/*/.claude-plugin/plugin.json; do
             plugin="$(basename "$(dirname "$(dirname "$manifest")")")"
             version="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$manifest")"
