@@ -1,0 +1,41 @@
+name: Release
+
+# Runs only in the public trove-equity/pave-plugins. When a publish lands on main,
+# tags each plugin's new version and creates a GitHub release for it.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Tag new plugin versions
+    if: github.repository == 'trove-equity/pave-plugins'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for manifest in plugins/*/.claude-plugin/plugin.json; do
+            plugin="$(basename "$(dirname "$(dirname "$manifest")")")"
+            version="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$manifest")"
+            tag="$plugin/v$version"
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+              continue
+            fi
+            notes=".github/release-notes/$tag.md"
+            if [[ -f "$notes" ]]; then
+              gh release create "$tag" --target "$GITHUB_SHA" --title "$plugin $version" --notes-file "$notes"
+            else
+              gh release create "$tag" --target "$GITHUB_SHA" --title "$plugin $version" --notes "$plugin $version"
+            fi
+          done
