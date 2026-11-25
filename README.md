@@ -4,7 +4,17 @@ Official Pave plugins and integrations. Connect Pave's compensation data and wor
 
 ## Plugins
 
-No plugins yet. Each plugin lives in its own directory with its own README describing setup and usage.
+Add the marketplace once, then install plugins from it:
+
+```
+/plugin marketplace add trove-equity/pave-plugins
+```
+
+| Plugin | What it does |
+| --- | --- |
+| [`pave-carta-sync`](plugins/pave-carta-sync) | Keeps your Carta equity data in Pave up to date. Claude pulls your cap table reports from Carta on a schedule and sends them to Pave. |
+
+Each plugin lives in `plugins/<name>/` with its own README describing setup and usage.
 
 ## Contributing
 

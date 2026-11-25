@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Content rules for a public repo: no plain-HTTP links, no real email
 # addresses, nothing shaped like a presigned URL or bearer token.
-# Excludes itself, since it has to spell out the patterns it rejects.
+# Excludes itself, since it has to spell out the patterns it rejects, and
+# evals/, whose mock data imitates presigned links and is never published.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 
 self=".github/scripts/check-content.sh"
-mapfile -t files < <(git ls-files | grep -vxF "$self")
+mapfile -t files < <(git ls-files | grep -vxF "$self" | grep -v '^evals/')
 
 if [[ "${#files[@]}" -eq 0 ]]; then
   exit 0
