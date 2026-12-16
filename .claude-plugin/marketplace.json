@@ -1,0 +1,17 @@
+{
+  "name": "pave-plugins",
+  "owner": {
+    "name": "Pave",
+    "url": "https://www.pave.com"
+  },
+  "metadata": {
+    "description": "Official Pave plugins for Claude. Connect Pave's compensation data with the tools your team already uses."
+  },
+  "plugins": [
+    {
+      "name": "pave-carta-sync",
+      "source": "./plugins/pave-carta-sync",
+      "description": "Keep your Carta equity data in Pave up to date. Claude pulls your cap table reports from Carta on a schedule and sends them to Pave."
+    }
+  ]
+}

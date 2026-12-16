@@ -1,0 +1,21 @@
+{
+  "name": "pave-carta-sync",
+  "version": "0.1.0",
+  "description": "Keep your Carta equity data in Pave up to date. Claude pulls your cap table reports from Carta on a schedule and sends them to Pave, replacing manual Carta uploads.",
+  "author": {
+    "name": "Pave",
+    "url": "https://www.pave.com"
+  },
+  "homepage": "https://github.com/trove-equity/pave-plugins/tree/main/plugins/pave-carta-sync",
+  "repository": "https://github.com/trove-equity/pave-plugins",
+  "license": "Apache-2.0",
+  "privacyPolicyUrl": "https://www.pave.com/company/legal/privacy-policy",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "pave",
+    "carta",
+    "equity",
+    "cap-table",
+    "compensation"
+  ]
+}
